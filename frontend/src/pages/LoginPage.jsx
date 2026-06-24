@@ -22,6 +22,7 @@ export default function LoginPage() {
     localStorage.removeItem("token");
 
     try {
+      
       const data = await loginRequest({ email, password });
       saveAuth(data);
 
@@ -100,7 +101,7 @@ export default function LoginPage() {
 
             {/* Server / root error */}
             {errors.root?.serverError && (
-              <div className="flex items-start gap-2.5 bg-red-50 border border-red-200 rounded-xl px-4 py-3 mb-4">
+              <div role="alert" className="flex items-start gap-2.5 bg-red-50 border border-red-200 rounded-xl px-4 py-3 mb-4">
                 <svg className="w-4 h-4 text-red-500 mt-0.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
                   <circle cx="12" cy="12" r="10" />
                   <line x1="12" y1="8" x2="12" y2="12" />
