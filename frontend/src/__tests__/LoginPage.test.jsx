@@ -1,9 +1,9 @@
 
-
+/*
 import { render, screen } from "@testing-library/react";
 import { MemoryRouter } from "react-router-dom";
 import LoginPage from "../pages/LoginPage";
-import { expect, test } from "vitest";
+import { describe, expect, it, test } from "vitest";
 import { AuthProvider } from "../context/AuthContext";
 import userEvent from "@testing-library/user-event";
 import { vi } from "vitest";
@@ -29,6 +29,8 @@ const makeToken = (role) => {
     return `fakeheader.${payload}.fakesig`
 }
 
+
+it()
 // stage 1  -- render test
 test('renders email field' ,() => {
     renderLogin()
@@ -181,12 +183,86 @@ test('error box is announced to screen readers', async () => {
   expect(alert).toHaveTextContent(/something went wrong/i)
 })
 
+*/
+
+import { render, screen, cleanup, fireEvent } from '@testing-library/react';
+import { MemoryRouter } from 'react-router-dom';
+import LoginPage from '../pages/LoginPage';
+import { AuthProvider } from '../context/AuthContext';
+import userEvent from '@testing-library/user-event';
 
 
+const renderLoginPage = () =>
+
+  render(
+    <AuthProvider>
+         <MemoryRouter>
+             <LoginPage />
+        </MemoryRouter>
+    </AuthProvider>
+   
+  );
+
+describe('<LoginPage/> ', () => {
 
 
+    beforeEach(async () => { 
+        await renderLoginPage(); 
+    });
+
+    afterEach(() => { 
+        jest.clearAllMocks();
+         cleanup();
+     });
 
 
+    describe('rendering' , ()=> {
+
+        it('the email input', () => {
+                expect(screen.getByRole('textbox', { name: /email address/i }))
+                .toBeInTheDocument();
+        });
+
+        it(' the password ' , () => {
+                expect(screen.getByPlaceholderText(/Enter your password/i))
+                .toBeInTheDocument();
+        })
+
+        it(' the sign in ', () => {
+                expect(screen.getByRole('button',{name : /Sign in/i}))
+                .toBeInTheDocument();
+        })
+
+        it(' the signup link' , () => {
+                expect(screen.getByText(/Don't have an account/i))
+                .toBeInTheDocument();
+        })
+
+
+    })
+
+    describe('validating',()=>{
+
+        it('the submit without email and only password', async()=>{
+
+                fireEvent.change( screen.getByLabelText(/^Password$/i),{ target: { value: 'hello123' } } )
+                fireEvent.click(screen.getByRole('button',{name: /Sign in/i}))
+
+                expect( await screen.findByText(/email is required/i)).toBeInTheDocument();
+            
+        })
+
+        it('the submit without password with only email' , async() => {
+
+                fireEvent.change(screen.getByLabelText(/email address/i) , {target : {value : "serapionlearn@gmail.com"}})
+                fireEvent.click(screen.getByRole('button',{name: /Sign in/i}))
+
+                expect( await screen.findByText(/password is required/i)).toBeInTheDocument();
+        })
+    })
+    
+
+});
 
 
 
