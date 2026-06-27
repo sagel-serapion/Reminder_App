@@ -53,8 +53,11 @@ const InputField = forwardRef(function InputField(
 
   return (
     <div className="mb-4">
-      <label className="block text-sm font-medium text-gray-600 mb-1.5">
-        {label}
+
+      <label 
+        htmlFor={rest.name}
+      className="block text-sm font-medium text-gray-600 mb-1.5">
+        {label} 
       </label>
 
       <div className="relative">
@@ -63,6 +66,7 @@ const InputField = forwardRef(function InputField(
           <>
             <select
               ref={ref}
+              id={rest.name}
               className={`${baseClasses} appearance-none cursor-pointer`}
               {...rest}
             >
@@ -88,6 +92,7 @@ const InputField = forwardRef(function InputField(
           <>
             <input
               ref={ref}
+              id={rest.name}
               type={isPassword ? (showPw ? "text" : "password") : type}
               placeholder={placeholder}
               className={`${baseClasses} ${isPassword ? "pr-10" : ""}`}
