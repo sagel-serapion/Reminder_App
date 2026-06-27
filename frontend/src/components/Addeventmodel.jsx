@@ -3,8 +3,9 @@ import { useAuth } from "../hooks/useAuth.js";
 import { addEventRequest } from "../api/user.js";
 
 export default function AddEventModal({ onClose, onSuccess }) {
-  const { user } = useAuth();
 
+
+  const { user } = useAuth();
   const [form, setForm]       = useState({ eventName: "", eventDate: "" });
   const [loading, setLoading] = useState(false);
   const [error, setError]     = useState("");
